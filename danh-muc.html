@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh mục — Hoàng Vũ Accessories</title>
+<meta name="description" content="Danh mục đồ decor lễ hội giá sỉ tại Hoàng Vũ Accessories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="category">
+<div class="topbar">
+  <span>Chuyên bán sỉ đồ decor lễ hội cho shop, đại lý, đơn vị sự kiện</span>
+  <span>Hotline / Zalo: <span data-cfg="soDienThoai"></span> · Messenger: <span data-cfg="tenTrangFacebook"></span></span>
+</div>
+<header class="header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 6.9L12 17.6 5.7 21l1.5-6.9L2 9.3l7-.8z"/></svg></span>
+      <span class="brand-text"><span class="brand-name">Hoàng Vũ <span>Accessories</span></span><span class="brand-sub">Kho sỉ decor lễ hội</span></span>
+    </a>
+    <nav class="nav" aria-label="Menu chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="danh-muc.html?dip=tet" aria-current="page">Danh mục</a>
+      <a href="index.html#san-pham">Hàng mới về</a>
+      <a href="index.html#cach-dat-hang">Cách đặt hàng</a>
+      <a href="index.html#lien-he">Liên hệ</a>
+    </nav>
+    <form class="search" action="danh-muc.html" method="get" role="search">
+      <label for="q" class="sr">Tìm theo tên hoặc mã sản phẩm</label>
+      <input id="q" name="q" type="search" placeholder="Tìm tên hoặc mã SP…">
+      <button type="submit" aria-label="Tìm kiếm"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </form>
+  </div>
+</header>
+
+<main>
+<section class="cat-banner" id="cat-banner">
+  <div class="container">
+    <div class="cat-banner-info">
+      <nav class="breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span>Danh mục</span><span aria-hidden="true">/</span><span id="cat-crumb" aria-current="page"></span></nav>
+      <h1 id="cat-title"></h1>
+      <div class="chips" id="cat-chips"></div>
+    </div>
+    <div id="cat-icon" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="container layout">
+  <aside class="sidebar">
+    <nav aria-label="Dịp lễ">
+      <div class="side-title">Dịp lễ</div>
+      <div class="side-nav" id="side-nav"></div>
+    </nav>
+    <fieldset class="filter" id="type-filter"></fieldset>
+  </aside>
+
+  <div class="content">
+    <div class="toolbar">
+      <span class="muted" id="count"></span>
+      <div class="toolbar-right">
+        <label for="sort" class="muted" style="font-size:14px">Sắp xếp</label>
+        <select id="sort" class="select"><option value="new">Mới nhất</option><option value="ma">Mã sản phẩm</option><option value="ten">Tên A–Z</option></select>
+        <div class="seg" id="view" role="group" aria-label="Kiểu hiển thị">
+          <button type="button" data-v="grid" aria-pressed="true">Dạng lưới</button>
+          <button type="button" data-v="list" aria-pressed="false">Dạng bảng</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-grid" id="cat-grid"></div>
+    <div class="table-wrap" id="cat-table" hidden>
+      <table class="table">
+        <thead><tr><th scope="col">Ảnh</th><th scope="col">Mã SP</th><th scope="col">Tên sản phẩm</th><th scope="col">Loại</th><th scope="col">Quy cách</th><th scope="col">Tối thiểu / Tách lẻ</th><th scope="col">Giá sỉ</th></tr></thead>
+        <tbody id="cat-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="container" style="padding-top:32px;padding-bottom:32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)">
+    <span><strong style="color:var(--ink)">Hoàng Vũ Accessories</strong> · Kho hàng: <span data-cfg="diaChiKho"></span></span>
+    <span style="display:flex;align-items:center;gap:14px">
+      <span style="display:flex;flex-direction:column;gap:4px;text-align:right"><span>Hotline / Zalo: <span data-cfg="soDienThoai"></span></span><a data-href="nhomZaloLink" href="#" target="_blank" rel="noopener" style="font-weight:600">Quét mã để vào nhóm Zalo khách sỉ</a></span>
+      <a class="qr-box qr-sm" data-href="nhomZaloLink" href="#" target="_blank" rel="noopener" aria-label="Mã QR tham gia nhóm Zalo khách sỉ" style="border-color:var(--line-2);color:var(--muted)"></a>
+    </span>
+  </div>
+</footer>
+<div class="fab-group" role="group" aria-label="Liên hệ nhanh">
+  <a class="fab fab-zalo" data-href="zaloLink" href="#" target="_blank" rel="noopener" aria-label="Chat qua Zalo" title="Chat qua Zalo">
+    <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 4.5h16a1 1 0 0 1 1 1v10.5a1 1 0 0 1-1 1h-8.5L6.5 21v-4H4a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"/><text x="12" y="13" text-anchor="middle" font-size="5.6" font-weight="700" fill="currentColor" stroke="none" font-family="Be Vietnam Pro, sans-serif">Zalo</text></svg>
+  </a>
+  <a class="fab fab-msg" data-href="messengerLink" href="#" target="_blank" rel="noopener" aria-label="Chat qua Messenger" title="Chat qua Messenger">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.5 1.2 4.7 3.1 6.2V21l3-1.7c.9.3 1.9.4 2.9.4 5 0 9-3.7 9-8.4S17 3 12 3z"/><circle cx="8.2" cy="11.4" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="11.4" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
