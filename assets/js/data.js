@@ -10,7 +10,7 @@ const CONFIG = {
   tenCuaHang: 'Hoàng Vũ Accessories',
   soDienThoai: '0982 328 602',          // vd: '0912 345 678'
   zaloLink: 'https://zalo.me/0982328602', // vd: 'https://zalo.me/0912345678'
-  messengerLink: 'https://m.me/61591324705689',   // chat Messenger với tài khoản Facebook bên dưới
+  messengerLink: 'https://m.me/61597391848312',   // chat Messenger với tài khoản Facebook id 61597391848312
   tenTrangFacebook: 'Hoàng Vũ Accessories',
   facebookLink: 'https://www.facebook.com/profile.php?id=61597391848312',   // trang Facebook ở mục "Theo dõi" chân trang
   tiktokLink: 'https://www.tiktok.com/@hoangvux_pk',

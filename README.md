@@ -33,6 +33,6 @@ assets/img/products/<MÃ_SP>/<MÃ_SP>-01.jpg …   Ảnh sản phẩm (ảnh 01 
 
 ## Sửa thông tin
 - Số điện thoại (hiện: 0982 328 602), link Zalo…: sửa khối `CONFIG` ở đầu `assets/js/data.js` (các chỗ còn ghi `[...]` là chưa điền).
-- Messenger đang nối với: https://m.me/61591324705689
+- Messenger đang nối với: https://m.me/61597391848312
 - Nhóm Zalo: https://zalo.me/g/mxvznlxqvepgaqfa4bv9 (ảnh QR: `assets/img/qr-nhom-zalo.png`)
 - Sửa xong, commit lại lên GitHub là web tự cập nhật sau 1–2 phút.
