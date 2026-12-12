@@ -90,6 +90,7 @@
     function show(k) {
       $$('button', pills).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
       renderGrid(grid, k === 'all' ? PRODUCTS.slice(0, 10) : PRODUCTS.filter((p) => p.dip === k));
+      const sa = $('#see-all'); if (sa) sa.href = 'danh-muc.html?dip=' + (k === 'all' ? 'tet' : k);
     }
     pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
     show('all');

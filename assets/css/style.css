@@ -389,3 +389,10 @@ h1, h2, h3, p { margin: 0; }
   .hz-text { align-items: center; }
   .hz-qr-box { width: 200px; height: 200px; }
 }
+
+/* Nút "Xem toàn bộ mẫu" dưới lưới Hàng mới về */
+.see-all { display: flex; justify-content: center; margin-top: 8px; }
+.btn-see-all { gap: 8px; min-width: 240px; justify-content: center; }
+.btn-see-all svg { transition: transform .15s ease; }
+.btn-see-all:hover svg { transform: translateX(3px); }
+@media (max-width: 640px) { .btn-see-all { width: 100%; } }
