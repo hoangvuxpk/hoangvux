@@ -25,6 +25,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const params = new URLSearchParams(location.search);
   const imgLabel = (p, k) => (p.anh[k] && p.anh[k].ten) || ('Ảnh ' + (k + 1));
+  // 1 sản phẩm có thể nằm ở nhiều dịp lễ: dip (dịp chính) + dipKhac: ['qk','tt']
+  const coDip = (p, k) => p.dip === k || (Array.isArray(p.dipKhac) && p.dipKhac.includes(k));
   const imgPath = (p, i) => 'assets/img/products/' + (p.thuMucAnh || p.ma) + '/' + p.anh[i || 0].file;
   const productUrl = (p) => 'san-pham.html?ma=' + encodeURIComponent(p.ma);
   const catUrl = (key) => 'danh-muc.html?dip=' + key;
@@ -79,7 +81,7 @@
   function initHome() {
     // Số mẫu từng danh mục
     $$('[data-count]').forEach((el) => {
-      const n = PRODUCTS.filter((p) => p.dip === el.dataset.count).length;
+      const n = PRODUCTS.filter((p) => coDip(p, el.dataset.count)).length;
       el.textContent = n + ' mẫu';
     });
     // Hàng mới về + bộ lọc
@@ -89,7 +91,7 @@
     pills.innerHTML = opts.map(([k, l], i) => '<button type="button" class="pill" data-k="' + k + '" aria-pressed="' + (i === 0) + '">' + esc(l) + '</button>').join('');
     function show(k) {
       $$('button', pills).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
-      renderGrid(grid, k === 'all' ? PRODUCTS.slice(0, 10) : PRODUCTS.filter((p) => p.dip === k));
+      renderGrid(grid, k === 'all' ? PRODUCTS.slice(0, 10) : PRODUCTS.filter((p) => coDip(p, k)).map((p) => Object.assign({}, p, { dip: k })));
       const sa = $('#see-all'); if (sa) sa.href = 'danh-muc.html?dip=' + (k === 'all' ? 'tet' : k);
     }
     pills.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
@@ -106,7 +108,7 @@
 
     let base = q
       ? PRODUCTS.filter((p) => norm(p.ten + ' ' + p.ma).includes(norm(q)))
-      : PRODUCTS.filter((p) => p.dip === key);
+      : PRODUCTS.filter((p) => coDip(p, key)).map((p) => Object.assign({}, p, { dip: key }));
 
     // Banner
     const banner = $('#cat-banner');
@@ -244,7 +246,7 @@
     }
 
     // Sản phẩm cùng danh mục
-    const rel = PRODUCTS.filter((x) => x.dip === p.dip && x.ma !== p.ma).slice(0, 4);
+    const rel = PRODUCTS.filter((x) => coDip(x, p.dip) && x.ma !== p.ma).slice(0, 4);
     $('#rel-title').textContent = 'Cùng danh mục ' + c.name;
     renderGrid($('#rel-grid'), rel);
     if (!rel.length) $('#related').remove();
